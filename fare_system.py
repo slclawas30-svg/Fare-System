@@ -1,5 +1,5 @@
 # CS3 Pair Assessment: Fare System
-# Authors: Scarlet Louise C. Lawas
+# Authors: Scarlet Louise C. Lawas, Twyla Flaire T. Javier
 # Section: Cesium
 from abc import ABC, abstractmethod
 class Vehicle(ABC):
