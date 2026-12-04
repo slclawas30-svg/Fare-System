@@ -1,6 +1,6 @@
 # CS3 Pair Assessment: Fare System
 # Authors: (write your full names here)
-# Section: Cesium
+# Section: (Your Section Here)
 from abc import ABC, abstractmethod
 class Vehicle(ABC):
 """Abstract base class for every public vehicle."""
