@@ -1,6 +1,6 @@
 # CS3 Pair Assessment: Fare System
-# Authors: (write your full names here)
-# Section: (write your section here)
+# Authors: Scarlet Louise C. Lawas
+# Section: Cesium
 from abc import ABC, abstractmethod
 class Vehicle(ABC):
 """Abstract base class for every public vehicle."""
@@ -27,6 +27,23 @@ pass
 @abstractmethod
 def describe(self):
 pass
-# ===== Jeepney class (Developer A) =====
+class Jeepney(Vehicle):
+    def __init__(self, plate_number, capacity, route):
+        super().__init__(plate_number, capacity)
+        self._route = route
+
+    def get_route(self):
+        return self._route
+
+    def set_route(self, route):
+        self._route = route
+
+    def compute_fare(self, distance_km):
+        if distance_km <= 4:
+            return 13.00
+        return 13.00 + (distance_km - 4) * 1.80
+
+    def describe(self):
+        return f"Jeepney {self._plate_number} | Route: {self._route} | Seats: {self._capacity}"
 # ===== Tricycle class (Developer B) =====
 # ===== Test code (Part 6 only) =====
