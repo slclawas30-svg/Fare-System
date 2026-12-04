@@ -5,6 +5,13 @@ from abc import ABC, abstractmethod
 
 class Vehicle(ABC):
     """Abstract base class for every public vehicle"""
+    def __init__(self, plate_number, capacity):
+        self.__plate_number = plate_number
+        self.__capacity = capacity
+    def get_plate_number(self):
+        return self.__plate_number
+    def set_plate_number(self, plate_number):
+        self.__plate_number = plate_number
 
     def __init__(self, plate_number, capacity):
         self.__plate_number = plate_number
@@ -24,6 +31,14 @@ class Vehicle(ABC):
             self._capacity = capacity
         else:
             print("Invalid capacity.")
+# set_capacity only accepts a whole number greater than 0.
+# Otherwise, print "Invalid capacity." and keep the old value.
+    @abstractmethod
+    def compute_fare(self, distance_km):
+        pass
+    @abstractmethod
+    def describe(self):
+        pass
 
     @abstractmethod
     def compute_fare(self, distance_km):
@@ -57,6 +72,7 @@ class Jeepney(Vehicle):
         return f"Jeepney {self.get_plate_number()} | Route: {self._route} | Seats: {self.get_capacity()}"
 
 
+
 # ===== Tricycle class (Developer B) =====
 
 class Tricycle(Vehicle):
@@ -77,6 +93,9 @@ class Tricycle(Vehicle):
         return 20.00 + (distance_km - 2) * 5.00
 
     def describe(self):
+        return f"Jeepney {self.get_plate_number()} | Route: {self._route} | Seats: {self.get_capacity()}"
+    
+# ===== Test code (Part 6 only) =====
         return f"Tricycle {self.get_plate_number()} | Barangay: {self._barangay} | Seats: {self.get_capacity()}"
 
 
@@ -88,6 +107,10 @@ trike = Tricycle("TRX 108", 3, "San Isidro")
 print(jeep.describe())
 print(f"Jeepney fare, 3 km: {jeep.compute_fare(3):.2f}")
 print(f"Jeepney fare, 10 km: {jeep.compute_fare(10):.2f}")
+print(trike.describe())
+print(f"Tricycle fare, 2 km: {trike.compute_fare(2):.2f}")
+print(f"Tricycle fare, 5 km: {trike.compute_fare(5):.2f}")
+v = Vehicle("ABC 123", 4)
 
 print(trike.describe())
 print(f"Tricycle fare, 2 km: {trike.compute_fare(2):.2f}")
